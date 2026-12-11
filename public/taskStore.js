@@ -1,5 +1,3 @@
-/* global localStorage */
-
 /**
  * @typedef {Object} Task
  * @property {string} id
@@ -158,8 +156,41 @@ export function toggleTaskCompletion(task, now) {
     status: nextCompleted
       ? 'done'
       : task.status === 'done'
-      ? 'todo'
-      : task.status,
+        ? 'todo'
+        : task.status,
     updatedAt: now,
   };
+}
+
+/**
+ * Checks if Payload topic is valid.
+ * Returns true if topic is not empty
+ * Returns false if topic is empty or is filled with spaces
+ * @param {any} payload
+ * @returns {boolean}
+ */
+export function isValidTaskPayloadTopic(payload) {
+  return payload.topic.trim().length > 0;
+}
+
+/**
+ * Checks if Payload texts are the correct lengths
+ * @param {any} payload
+ * @returns {boolean}
+ */
+export function isValidTaskPayloadTextLengths(payload) {
+  return (
+    payload.topic.trim().length <= 120 &&
+    payload.description.trim().length <= 100
+  );
+}
+
+/**
+ * Returns a new array without the task matching the given id.
+ * @param {Task[]} tasks
+ * @param {string} id
+ * @returns {Task[]}
+ */
+export function removeTask(tasks, id) {
+  return tasks.filter((task) => task.id !== id);
 }

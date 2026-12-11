@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "cross-env NODE_OPTIONS=--no-experimental-webstorage vitest run",
+    "test": "vitest run",
     "test:watch": "cross-env NODE_OPTIONS=--no-experimental-webstorage vitest"
   },
   "engines": {
@@ -18,8 +18,23 @@
     "express": "^4.19.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "cross-env": "^7.0.3",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "jsdom": "^25.0.1",
     "vitest": "^2.1.9"
-  }
+  },
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VenlaNuutinen/testaus-todo.git"
+  },
+  "keywords": [],
+  "author": "Venla Nuutinen",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VenlaNuutinen/testaus-todo/issues"
+  },
+  "homepage": "https://github.com/VenlaNuutinen/testaus-todo#readme"
 }

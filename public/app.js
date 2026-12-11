@@ -1,4 +1,3 @@
-/* eslint-env browser */
 /* global document, window */
 
 import {
@@ -10,6 +9,9 @@ import {
   toggleTaskCompletion,
   escapeHtml,
   statusLabel,
+  isValidTaskPayloadTopic,
+  isValidTaskPayloadTextLengths,
+  removeTask,
 } from './taskStore.js';
 
 // DOM refs
@@ -99,8 +101,11 @@ form.addEventListener('submit', (e) => {
     status: inputStatus.value,
     description: inputDescription.value.trim(),
   };
-  if (!payload.topic) {
+  if (!isValidTaskPayloadTopic(payload)) {
     inputTopic.focus();
+    return;
+  }
+  if (!isValidTaskPayloadTextLengths(payload)) {
     return;
   }
 
@@ -161,7 +166,7 @@ list.addEventListener('click', (e) => {
   if (action === 'delete') {
     const confirmDelete = window.confirm('Delete this task?');
     if (!confirmDelete) return;
-    tasks.splice(idx, 1);
+    tasks = removeTask(tasks, idx);
     saveTasks(tasks);
     render();
   }
