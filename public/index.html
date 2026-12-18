@@ -71,9 +71,16 @@
         <div class="list-header">
           <h2>Tasks</h2>
           <div class="legend">
-            <span class="pill low">Low</span>
-            <span class="pill medium">Med</span>
-            <span class="pill high">High</span>
+            <button type="button" class="pill low" id="low-btn" aria-pressed="false">Low</button>
+            <button
+              type="button"
+              class="pill medium"
+              id="medium-btn"
+              aria-pressed="false"
+            >
+              Med
+            </button>
+            <button type="button" class="pill high" id="high-btn" aria-pressed="false">High</button>
           </div>
         </div>
         <ul id="task-list" class="task-list"></ul>
