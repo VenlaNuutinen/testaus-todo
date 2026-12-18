@@ -3,9 +3,9 @@ run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
 on:
   push:
     branches:
-      -testihaara
+      - testihaara
 jobs:
-  Setup:
+  Rn-Tests:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
@@ -16,13 +16,10 @@ jobs:
         node-version: '20.x'
     - name: Install dependencies
       run: npm ci
-  Run-Tests:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Run Unit Tests
-        run: npm test
-      - name: Run Cypress tests
-        uses: cypress-io/github-action@v7
-        with:
-          build: npx cypress open
-          start: npm start
+    - name: Run Unit Tests
+      run: npm test
+    - name: Run Cypress tests
+      uses: cypress-io/github-action@v7
+      with:
+        start: npm start
+        wait-on: http://localhost:5173
