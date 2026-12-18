@@ -166,7 +166,7 @@ list.addEventListener('click', (e) => {
   if (action === 'delete') {
     const confirmDelete = window.confirm('Delete this task?');
     if (!confirmDelete) return;
-    tasks = removeTask(tasks, idx);
+    tasks = removeTask(tasks, id);
     saveTasks(tasks);
     render();
   }
