@@ -93,16 +93,32 @@ export function statusLabel(status) {
  * higher priority before lower, then newest before oldest. Does not
  * mutate the input array.
  * @param {Task[]} tasks
+ * @param {string} priorityFilter
  * @returns {Task[]}
  */
-export function sortTasks(tasks) {
+export function sortTasks(tasks, priorityFilter) {
   const prioRank = { high: 0, medium: 1, low: 2 };
+  if (priorityFilter !== '') {
+    tasks = filterTasks(tasks, priorityFilter);
+  }
   return [...tasks].sort((a, b) => {
     if (a.completed !== b.completed) return a.completed ? 1 : -1;
     if (prioRank[a.priority] !== prioRank[b.priority]) {
       return prioRank[a.priority] - prioRank[b.priority];
     }
     return b.createdAt - a.createdAt;
+  });
+}
+
+/**
+ * Returns all tasks with specific priority
+ * @param {Task[]} tasks
+ * @param {string} priorityFilter
+ * @returns {Task[]}
+ */
+function filterTasks(tasks, priorityFilter) {
+  return tasks.filter((task) => {
+    return task.priority === priorityFilter;
   });
 }
 

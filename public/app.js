@@ -42,6 +42,15 @@ const saveBtn = /** @type {HTMLButtonElement} */ (
 const resetBtn = /** @type {HTMLButtonElement} */ (
   document.getElementById('reset-btn')
 );
+const lowBtn = /** @type {HTMLButtonElement} */ (
+  document.getElementById('low-btn')
+);
+const mediumBtn = /** @type {HTMLButtonElement} */ (
+  document.getElementById('medium-btn')
+);
+const highBtn = /** @type {HTMLButtonElement} */ (
+  document.getElementById('high-btn')
+);
 const list = /** @type {HTMLUListElement} */ (
   document.getElementById('task-list')
 );
@@ -49,11 +58,21 @@ const emptyState = /** @type {HTMLElement} */ (
   document.getElementById('empty-state')
 );
 
+// Filter
+let priorityFilter = '';
+
 // State
 let tasks = loadTasks();
 
 // Render
 function render() {
+  lowBtn.classList.toggle('active', priorityFilter === 'low');
+  lowBtn.setAttribute('aria-pressed', String(priorityFilter === 'low'));
+  mediumBtn.classList.toggle('active', priorityFilter === 'medium');
+  mediumBtn.setAttribute('aria-pressed', String(priorityFilter === 'medium'));
+  highBtn.classList.toggle('active', priorityFilter === 'high');
+  highBtn.setAttribute('aria-pressed', String(priorityFilter === 'high'));
+
   list.innerHTML = '';
   if (!tasks.length) {
     emptyState.style.display = 'block';
@@ -61,7 +80,7 @@ function render() {
   }
   emptyState.style.display = 'none';
 
-  sortTasks(tasks).forEach((t) => {
+  sortTasks(tasks, priorityFilter).forEach((t) => {
     const li = document.createElement('li');
     li.className = 'task' + (t.completed ? ' done' : '');
     li.dataset.id = t.id;
@@ -134,6 +153,33 @@ function resetForm() {
   inputStatus.value = 'todo';
   saveBtn.textContent = 'Save Task';
 }
+
+lowBtn.addEventListener('click', () => {
+  if (priorityFilter === 'low') {
+    priorityFilter = '';
+  } else {
+    priorityFilter = 'low';
+  }
+  render();
+});
+
+mediumBtn.addEventListener('click', () => {
+  if (priorityFilter === 'medium') {
+    priorityFilter = '';
+  } else {
+    priorityFilter = 'medium';
+  }
+  render();
+});
+
+highBtn.addEventListener('click', () => {
+  if (priorityFilter === 'high') {
+    priorityFilter = '';
+  } else {
+    priorityFilter = 'high';
+  }
+  render();
+});
 
 // List actions (event delegation)
 list.addEventListener('click', (e) => {

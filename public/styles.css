@@ -148,6 +148,22 @@ button:disabled {
 .pill.high {
   color: #c3425b;
 }
+.pill.active.low {
+  background-color: #2b8a6e;
+  color: #fff;
+}
+.pill.active.medium {
+  background-color: #3f63cf;
+  color: #fff;
+}
+.pill.active.high {
+  background-color: #c3425b;
+  color: #fff;
+}
+.pill:focus-visible {
+  outline: 3px solid var(--brand-2);
+  outline-offset: 2px;
+}
 
 .task-list {
   list-style: none;

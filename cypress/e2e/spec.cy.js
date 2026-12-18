@@ -245,4 +245,86 @@ describe('Todo app', () => {
       expect(tasks[0].status).to.equal('todo');
     });
   });
+
+  it('Verifies that all of the filters work', () => {
+    // Create a high priority task
+    cy.get('#topic').type('Tärkeä taski');
+    cy.get('#priority').select('high');
+    cy.get('#save-btn').click();
+
+    // Create a medium priority task
+    cy.get('#topic').type('Suht tärkeä taski');
+    cy.get('#priority').select('medium');
+    cy.get('#save-btn').click();
+
+    // Create a low priority task
+    cy.get('#topic').type('Ei tärkeä taski');
+    cy.get('#priority').select('low');
+    cy.get('#save-btn').click();
+
+    // Verify that the tasks were created
+    cy.get('#task-list .task').should('have.length', 3);
+    cy.get('#task-list .task .title').should('contain', 'Tärkeä taski');
+    cy.get('#task-list .task .title').should('contain', 'Suht tärkeä taski');
+    cy.get('#task-list .task .title').should('contain', 'Ei tärkeä taski');
+
+    // Filter to low priority and verify that only the low priority task is shown
+    cy.get('#low-btn').click();
+    cy.get('#task-list .task').should('have.length', 1);
+    cy.get('#task-list .task .title').should('contain', 'Ei tärkeä taski');
+
+    // Filter to medium priority and verify the medium priority task is shown
+    cy.get('#medium-btn').click();
+    cy.get('#task-list .task').should('have.length', 1);
+    cy.get('#task-list .task .title').should('contain', 'Suht tärkeä taski');
+
+    // Filter to high priority and verify the high priority task is shown
+    cy.get('#high-btn').click();
+    cy.get('#task-list .task').should('have.length', 1);
+    cy.get('#task-list .task .title').should('contain', 'Tärkeä taski');
+
+    // Verity that filtering didnt change the tasks in localStorage
+    cy.window().then((win) => {
+      const tasks = JSON.parse(win.localStorage.getItem('todo_tasks_v1'));
+      expect(tasks).to.have.length(3);
+    });
+  });
+
+  it('verifies that by clicking the filter again, it shows all', () => {
+    // Create a high priority task
+    cy.get('#topic').type('Tärkeä taski');
+    cy.get('#priority').select('high');
+    cy.get('#save-btn').click();
+
+    // Create a medium priority task
+    cy.get('#topic').type('Suht tärkeä taski');
+    cy.get('#priority').select('medium');
+    cy.get('#save-btn').click();
+
+    // Create a low priority task
+    cy.get('#topic').type('Ei tärkeä taski');
+    cy.get('#priority').select('low');
+    cy.get('#save-btn').click();
+
+    // Verify that the tasks were created
+    cy.get('#task-list .task').should('have.length', 3);
+    cy.get('#task-list .task .title').should('contain', 'Tärkeä taski');
+    cy.get('#task-list .task .title').should('contain', 'Suht tärkeä taski');
+    cy.get('#task-list .task .title').should('contain', 'Ei tärkeä taski');
+
+    // Filter to low priority and verify that only the low priority task is shown
+    cy.get('#low-btn').click();
+    cy.get('#task-list .task').should('have.length', 1);
+    cy.get('#task-list .task .title').should('contain', 'Ei tärkeä taski');
+
+    // Click the low priority filter again to clear it and show all tasks
+    cy.get('#low-btn').click();
+    cy.get('#task-list .task').should('have.length', 3);
+
+    // Verity that filtering didnt change the tasks in localStorage
+    cy.window().then((win) => {
+      const tasks = JSON.parse(win.localStorage.getItem('todo_tasks_v1'));
+      expect(tasks).to.have.length(3);
+    });
+  });
 });
